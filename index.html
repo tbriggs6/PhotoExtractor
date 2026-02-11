@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scanned Photo Splitter</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>Scanned Photo Splitter</h1>
+        <p>
+          Load one scan containing multiple photos, click each detected photo, and
+          extract it as its own image.
+        </p>
+      </header>
+
+      <section class="controls" aria-label="Processing controls">
+        <div class="control-row">
+          <label class="file-input-label">
+            <span>Scan image</span>
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" />
+          </label>
+          <button id="detectButton" type="button" disabled>Detect Photos</button>
+          <button id="clearSelectionButton" type="button" disabled>Clear Selection</button>
+        </div>
+
+        <div class="control-row sliders">
+          <label>
+            <span>Background threshold</span>
+            <input id="thresholdInput" type="range" min="10" max="140" value="42" />
+            <output id="thresholdOutput" for="thresholdInput">42</output>
+          </label>
+          <label>
+            <span>Minimum area (%)</span>
+            <input id="minAreaInput" type="range" min="0.2" max="12" step="0.1" value="1.2" />
+            <output id="minAreaOutput" for="minAreaInput">1.2%</output>
+          </label>
+          <label>
+            <span>Crop padding (px)</span>
+            <input id="paddingInput" type="range" min="0" max="80" value="8" />
+            <output id="paddingOutput" for="paddingInput">8</output>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <button id="downloadSelectedButton" type="button" disabled>Download Selected</button>
+          <button id="downloadAllButton" type="button" disabled>Download All Detected</button>
+          <p id="statusText" role="status">Load a scanned image to start.</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="canvas-panel">
+          <h2>Scan Preview</h2>
+          <p class="hint">
+            Click inside a yellow rectangle to select that photo. Selected photos turn green.
+          </p>
+          <canvas id="imageCanvas" aria-label="Scanned image preview"></canvas>
+        </div>
+
+        <aside class="extract-panel">
+          <h2>Extracted Photos</h2>
+          <p id="selectionCount">No photos selected yet.</p>
+          <div id="extractList" class="extract-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+  </html>
